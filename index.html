@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Diyaji</title>
+    <style>
+        body {
+            margin: 0;
+            background-color: #fcf6f0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            padding: 10px;
+        }
+
+        .canvas-container {
+            position: relative;
+            width: 350px;
+            height: 300px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+        }
+
+        svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        /* --- Branch & Trunk Animation --- */
+        .branch {
+            fill: none;
+            stroke: #4a7c44;
+            stroke-width: 4;
+            stroke-linecap: round;
+            stroke-dasharray: 1000;
+            stroke-dashoffset: 1000;
+            animation: growBranch 2s ease-in-out forwards;
+        }
+
+        @keyframes growBranch {
+            to { stroke-dashoffset: 0; }
+        }
+
+        /* --- Heart Leaves --- */
+        .heart {
+            opacity: 0;
+            transform-origin: center;
+            transform: scale(0);
+            animation: bloom 1s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        @keyframes bloom {
+            to { opacity: 1; transform: scale(1) rotate(-45deg); }
+        }
+
+        /* --- Professional Text Box --- */
+        .message-box {
+            background: white;
+            width: 90%;
+            max-width: 400px;
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            margin-top: 10px;
+            text-align: center;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: slideUp 1s 3s forwards ease-out;
+        }
+
+        @keyframes slideUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .header { color: #d63384; font-size: 20px; font-weight: bold; margin-bottom: 12px; }
+        .content { color: #555; font-size: 15px; line-height: 1.6; }
+
+    </style>
+</head>
+<body>
+
+    <div class="canvas-container">
+        <svg viewBox="0 0 200 160">
+            <path class="branch" d="M100,160 L100,100" /> <path class="branch" d="M100,120 Q80,100 60,110" style="animation-delay: 0.5s;" /> <path class="branch" d="M100,120 Q120,100 140,110" style="animation-delay: 0.5s;" /> <path class="branch" d="M100,100 Q90,70 80,80" style="animation-delay: 1s;" /> <path class="branch" d="M100,100 Q110,70 120,80" style="animation-delay: 1s;" /> <g id="leaf-group"></g>
+        </svg>
+    </div>
+
+    <div class="message-box">
+        <div class="header">I love you my diyaji,</div>
+        <div class="content">
+            Apne amr everything, amr most precious, most special person. 
+            Je person re anytime lose kortam sainh. <br><br>
+            I have a fear of losing you, that's why I act abnormal. 
+            I want you forever in my whole life, you are my heartbeat. 
+            I can't live anymore without you.
+        </div>
+    </div>
+
+    <script>
+        const leafGroup = document.getElementById('leaf-group');
+        const colors = ['#ff4d6d', '#ff758f', '#ff8fa3', '#c9184a', '#ffb3c1'];
+
+        function createHeart() {
+            for (let i = 0; i < 120; i++) {
+                const t = Math.random() * 2 * Math.PI;
+                const r = Math.random() * 4.5;
+                
+                // Heart Math
+                const x = 100 + (16 * Math.pow(Math.sin(t), 3)) * r;
+                const y = 80 + (-(13 * Math.cos(t) - 5 * Math.cos(2*t) - 2 * Math.cos(3*t) - Math.cos(4*t))) * r;
+                
+                const heart = document.createElementNS("http://www.w3.org/2000/svg", "path");
+                heart.setAttribute("d", "M0,3 L0,3 C-1,3 -3,2 -3,0 C-3,-2 -1,-3 0,-1 C1,-3 3,-2 3,0 C3,2 1,3 0,3 Z");
+                heart.setAttribute("class", "heart");
+                heart.setAttribute("fill", colors[Math.floor(Math.random() * colors.length)]);
+                heart.setAttribute("transform", `translate(${x}, ${y})`);
+                
+                // Bloom after branches grow
+                heart.style.animationDelay = (2 + Math.random() * 2) + "s";
+                
+                leafGroup.appendChild(heart);
+            }
+        }
+        createHeart();
+    </script>
+</body>
+</html>
